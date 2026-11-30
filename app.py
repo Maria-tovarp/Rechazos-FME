@@ -18,7 +18,7 @@ from database import (
     save_ows_feedback, set_closed_management
 )
 
-st.set_page_config(page_title="Gestión Rechazos FME V12", page_icon="🛠️", layout="wide")
+st.set_page_config(page_title="Gestión Rechazos FME", page_icon="🛠️", layout="wide")
 
 def apply_enterprise_style():
     """Visual system for a clear, professional operations dashboard."""
@@ -872,7 +872,7 @@ if not db_ok():
 if public_portal:
     render_portal_operativo()
 else:
-    st.sidebar.title("Gestión Rechazos · V12")
+    st.sidebar.title("Gestión Rechazos FME")
     st.sidebar.caption("Centro de control operativo")
     navigation = ["Dashboard", "Portal Coordinadores / FME", "Rechazos", "Importar WO", "Mensajes FME", "Feedback OWS", "Closed / Exclusiones", "Vista coordinadores", "Historial", "Exportar", "Administración / Migración"]
     page = st.sidebar.radio("Módulo", navigation, index=0, key="main_navigation")
