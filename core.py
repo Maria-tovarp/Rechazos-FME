@@ -91,7 +91,10 @@ def extract_cedula(fme_id):
 
 def extract_fme_name(fme_id):
     text = clean_text(fme_id)
-    return re.sub(r"\s*\(\d{5,15}\)\s*$", "", text).strip()
+    name = re.sub(r"\s*\(\d{5,15}\)\s*$", "", text).strip()
+    if not name or re.fullmatch(r"[\s()]+", name):
+        return "FME sin identificar"
+    return name
 
 
 def normalize_phone(value):

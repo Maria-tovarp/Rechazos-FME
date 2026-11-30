@@ -9,7 +9,7 @@ import streamlit as st
 
 from core import (
     prepare_wo_dataframe, coordinator_map_from_excel, coordinators_master_from_excel, fmes_from_excel,
-    make_fme_message, make_fme_group_message, feedback_json_records, clean_text,
+    make_fme_message, make_fme_group_message, feedback_json_records, clean_text, extract_fme_name,
     mark_advanced_feedbacks_pending, mark_missing_activities_approved
 )
 from database import (
@@ -221,7 +221,11 @@ def db_ok():
 
 def activities_df():
     data = select_all("activities", order="updated_at", desc=True)
-    return pd.DataFrame(data)
+    df = pd.DataFrame(data)
+    # Normaliza datos ya almacenados, incluidos FME ID vacíos o con solo ().
+    if "fme_nombre" in df.columns:
+        df["fme_nombre"] = df["fme_nombre"].map(extract_fme_name)
+    return df
 
 
 def feedback_df():
